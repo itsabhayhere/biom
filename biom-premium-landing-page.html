@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biom — A currency designed around people</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #fafafa;
+      --muted: #a7a6a6;
+      --nav: #b6b5b5;
+      --strip: #8b8a8a;
+      --pill: #ffffff;
+      --pill-ink: #050505;
+      --line: rgba(255, 255, 255, 0.1);
+      --surface: #0b0c10;
+      --u: calc(100vh / 1058);
+      --uw: calc(100vw / 1487);
+      --h: clamp(var(--u), calc(var(--u) * 0.65 + var(--uw) * 0.35), calc(var(--u) * 1.16));
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @supports (height: 100dvh) {
+      :root { --u: calc(100dvh / 1058); }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: #050505;
+      color: var(--ink);
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: geometricPrecision;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    /* Hero Stage (100vh) - sticky curtain */
+    .stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 620px;
+      overflow: hidden;
+      background: #050505;
+      z-index: 5;
+      transform-origin: center top;
+      will-change: transform, opacity;
+    }
+
+    .plate {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .plate-video {
+      position: absolute;
+      left: 50%;
+      top: calc(1 * var(--u));
+      width: calc(1492 * var(--u));
+      height: calc(1054 * var(--u));
+      transform: translateX(calc(-50% - calc(0.5 * var(--u))));
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .plate::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom,
+          rgba(5,5,5,0) 78.8%, rgba(5,5,5,.23) 79.6%, rgba(5,5,5,.45) 81.4%,
+          rgba(5,5,5,.75) 83.3%, rgba(5,5,5,.84) 85.2%, rgba(5,5,5,.888) 88%,
+          rgba(5,5,5,.905) 91%, rgba(5,5,5,.96) 95%, #050505 100%),
+        linear-gradient(to right,
+          #050505 calc(50% - 746 * var(--u)),
+          transparent calc(50% - 676 * var(--u)),
+          transparent calc(50% + 676 * var(--u)),
+          #050505 calc(50% + 746 * var(--u)));
+    }
+
+    /* Header */
+    .topbar { position: relative; z-index: 10; }
+    .brand {
+      position: absolute;
+      left: calc(75 * var(--u));
+      top: calc(27 * var(--u));
+      width: calc(31.5 * var(--u));
+      height: calc(48.5 * var(--u));
+      display: block;
+    }
+    .brand svg { width: 100%; height: 100%; display: block; }
+
+    .links {
+      position: absolute;
+      left: 50%;
+      top: calc(51 * var(--u));
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      font-size: calc(19 * var(--u));
+      font-weight: 400;
+      color: var(--nav);
+      white-space: nowrap;
+    }
+    .links a { transition: color 0.2s ease; }
+    .links a:hover { color: var(--ink); }
+    .links a:nth-child(1) { margin-right: calc(24.5 * var(--u)); }
+    .links a:nth-child(2) { margin-right: calc(23.5 * var(--u)); }
+    .links a:nth-child(3) { margin-right: calc(26 * var(--u)); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #ffffff 0%, #eaeaea 100%);
+      color: var(--pill-ink);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      box-shadow: 0 4px 18px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s ease;
+    }
+    .pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .pill:active { transform: translateY(0) scale(0.98); }
+    .pill span { display: inline-block; transform: translateY(calc(0.5 * var(--u))); }
+
+    .pill-nav {
+      position: absolute;
+      right: calc(75.4 * var(--u));
+      top: calc(27 * var(--u));
+      padding: 0 calc(24 * var(--u));
+      height: calc(49 * var(--u));
+      font-size: calc(17.5 * var(--u));
+    }
+
+    .burger {
+      display: none;
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      padding: 0;
+      z-index: 30;
+    }
+    .burger i {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: #fff;
+      transition: transform 0.3s var(--ease);
+    }
+    .stage.is-open .burger i:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .stage.is-open .burger i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+    /* Mobile Menu Overlay */
+    .menu {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: linear-gradient(180deg, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.98) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.42s var(--ease), visibility 0.42s;
+    }
+    .stage.is-open .menu { opacity: 1; visibility: visible; }
+    .menu-inner { width: 100%; max-width: 420px; }
+    .menu-eyebrow, .menu-list li, .menu-foot {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.42s var(--ease), transform 0.42s var(--ease);
+    }
+    .stage.is-open .menu-eyebrow { opacity: 1; transform: none; transition-delay: 0.06s; }
+    .stage.is-open .menu-list li:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.10s; }
+    .stage.is-open .menu-list li:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.16s; }
+    .stage.is-open .menu-list li:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.22s; }
+    .stage.is-open .menu-list li:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.28s; }
+    .stage.is-open .menu-foot { opacity: 1; transform: none; transition-delay: 0.34s; }
+
+    .menu-eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin: 0 0 18px; }
+    .menu-list { list-style: none; margin: 0 0 32px; padding: 0; }
+    .menu-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      font-size: max(25px, calc(31 * var(--u)));
+      font-weight: 400;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .menu-list a::after { content: '→'; font-size: 18px; color: var(--muted); }
+    .menu-foot { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .menu-foot .pill { padding: 13px 24px; font-size: 16px; }
+    .menu-foot .ghost-m { font-size: 16px; font-weight: 500; color: #fff; }
+
+    /* Hero Typography & CTAs */
+    .hero { position: relative; z-index: 5; }
+    .headline {
+      position: absolute;
+      left: calc(75.5 * var(--u));
+      top: calc(230.5 * var(--u));
+      margin: 0;
+      font-size: calc(71.6 * var(--h));
+      line-height: calc(80.5 * var(--h));
+      font-weight: 400;
+      letter-spacing: calc(0.3 * var(--h));
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .headline span { display: block; }
+
+    .sub {
+      position: absolute;
+      left: calc(75.5 * var(--u));
+      top: calc(230.5 * var(--u) + 189 * var(--h));
+      margin: 0;
+      font-size: calc(20.7 * var(--h));
+      line-height: calc(27 * var(--h));
+      font-weight: 400;
+      word-spacing: calc(1.8 * var(--h));
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sub span { display: block; }
+
+    .pill-cta {
+      position: absolute;
+      left: calc(74.9 * var(--u));
+      top: calc(230.5 * var(--u) + 280 * var(--h));
+      padding: 0 calc(26 * var(--h));
+      height: calc(50 * var(--h));
+      font-size: calc(20.6 * var(--h));
+    }
+
+    .ghost {
+      position: absolute;
+      left: calc(74.9 * var(--u) + 275 * var(--h));
+      top: calc(230.5 * var(--u) + 280 * var(--h));
+      height: calc(50 * var(--h));
+      padding: 0 calc(24 * var(--h));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: calc(18.5 * var(--h));
+      font-weight: 500;
+      letter-spacing: calc(0.12 * var(--h));
+      color: #ffffff;
+      white-space: nowrap;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease);
+    }
+    .ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-2px);
+    }
+    .ghost:active { transform: translateY(0) scale(0.98); }
+
+    /* Bottom Strip */
+    .logos {
+      position: absolute;
+      width: calc(741 * var(--u));
+      left: 50%;
+      transform: translateX(calc(-50% + 20 * var(--u)));
+      top: 0;
+      z-index: 6;
+      color: var(--strip);
+      pointer-events: none;
+    }
+    .lg {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .lg svg { display: block; flex-shrink: 0; }
+    .lg1 { left: calc(-0.5 * var(--u)); top: calc(994.7 * var(--u)); font-size: calc(18.1 * var(--u)); gap: calc(7 * var(--u)); }
+    .lg1 svg { width: calc(30.5 * var(--u)); height: calc(31 * var(--u)); }
+    .lg2 { left: calc(206.5 * var(--u)); top: calc(995.7 * var(--u)); font-size: calc(18.5 * var(--u)); gap: calc(7 * var(--u)); }
+    .lg2 svg { width: calc(24.5 * var(--u)); height: calc(30 * var(--u)); }
+    .lg3 { left: calc(416.5 * var(--u)); top: calc(996.7 * var(--u)); font-size: calc(16.15 * var(--u)); gap: calc(7 * var(--u)); }
+    .lg3 svg { width: calc(28.5 * var(--u)); height: calc(28 * var(--u)); }
+    .lg4 { left: calc(620.5 * var(--u)); top: calc(998.7 * var(--u)); font-size: calc(15.3 * var(--u)); gap: calc(8.5 * var(--u)); }
+    .lg4 svg { width: calc(28.5 * var(--u)); height: calc(25.5 * var(--u)); }
+
+    /* Below-the-fold Content Sections */
+    .container {
+      width: min(1180px, calc(100% - 64px));
+      margin-inline: auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--nav);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .principle-strip {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 5, 5, 0.35);
+      box-shadow: 0 -40px 80px rgba(0, 0, 0, 0.9);
+    }
+    .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .principle { padding: 30px 28px 30px 0; }
+    .principle + .principle { border-left: 1px solid var(--line); padding-left: 28px; }
+    .principle b { display: block; font-size: 16px; font-weight: 500; margin-bottom: 4px; color: var(--ink); }
+    .principle span { color: var(--muted); font-size: 13.5px; }
+
+    section.content-section { padding: 112px 0; background: transparent; }
+    section.content-section.alt { background: rgba(255, 255, 255, 0.02); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 50px;
+      align-items: end;
+      margin-bottom: 56px;
+    }
+    .section-heading h2 {
+      max-width: 640px;
+      margin: 14px 0 0;
+      font-size: clamp(32px, 3.8vw, 48px);
+      line-height: 1.12;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .section-heading p { max-width: 460px; margin: 0 0 4px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+    /* Approach */
+    .process { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .process-card { padding: 32px 30px 32px 0; min-height: 235px; }
+    .process-card + .process-card { border-left: 1px solid var(--line); padding-left: 30px; }
+    .process-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; }
+    .process-number { color: var(--nav); font-size: 12px; letter-spacing: 0.08em; }
+    .process-icon {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .process-card h3 { font-size: 19px; font-weight: 500; margin: 0 0 10px; }
+    .process-card p { max-width: 310px; color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0; }
+
+    /* Protocol / Design Priorities */
+    .dark-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 70px; align-items: start; }
+    .dark-grid h2 { font-size: clamp(32px, 3.8vw, 48px); line-height: 1.12; font-weight: 400; letter-spacing: -0.02em; margin: 18px 0; }
+    .dark-intro { color: var(--muted); max-width: 390px; font-size: 14.5px; line-height: 1.7; }
+    .feature-list { border-top: 1px solid var(--line); }
+    .feature-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 20px;
+      padding: 24px 12px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.25s ease, transform 0.25s var(--ease);
+    }
+    .feature-row:hover { background: rgba(255, 255, 255, 0.03); transform: translateX(6px); }
+    .feature-index { color: var(--nav); font-size: 12px; padding-top: 4px; }
+    .feature-row h3 { font-size: 17px; font-weight: 500; margin: 0 0 6px; }
+    .feature-row p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0; max-width: 560px; }
+
+    /* Status */
+    .status-panel { display: grid; grid-template-columns: 0.8fr 1.2fr; border: 1px solid var(--line); background: var(--surface); }
+    .status-side { padding: 38px; border-right: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #8ce9b8;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .status-pill::before { content: ''; width: 7px; height: 7px; background: #5eead4; border-radius: 50%; }
+    .status-side h3 { font-size: 26px; line-height: 1.2; font-weight: 500; margin: 22px 0 12px; }
+    .status-side p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .status-details { padding: 38px 40px; }
+    .status-details h4 { font-size: 15px; font-weight: 500; margin: 0 0 18px; }
+    .status-details ul { margin: 0; padding: 0; list-style: none; }
+    .status-details li {
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      gap: 12px;
+    }
+    .status-details li::before { content: '—'; color: var(--ink); }
+
+    /* Economics */
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .metric { padding: 34px 24px 36px 0; }
+    .metric + .metric { border-left: 1px solid var(--line); padding-left: 28px; }
+    .metric-label { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
+    .metric strong { display: block; font-size: clamp(34px, 4vw, 48px); font-weight: 500; letter-spacing: -0.03em; margin: 12px 0 4px; color: var(--ink); }
+    .metric small { color: var(--muted); font-size: 13.5px; }
+    .economics-note { max-width: 760px; color: var(--muted); font-size: 13px; line-height: 1.65; margin-top: 22px; }
+
+    /* Roadmap */
+    .roadmap { border-top: 1px solid var(--line); }
+    .roadmap-item {
+      display: grid;
+      grid-template-columns: 150px 1fr 130px;
+      gap: 24px;
+      padding: 24px 12px;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+      transition: background 0.25s ease, transform 0.25s var(--ease);
+    }
+    .roadmap-item:hover { background: rgba(255, 255, 255, 0.025); transform: translateX(4px); }
+    .roadmap-phase { color: var(--nav); font-size: 12px; padding-top: 4px; letter-spacing: 0.06em; }
+    .roadmap-item h3 { font-size: 17px; font-weight: 500; margin: 0 0 5px; }
+    .roadmap-item p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .roadmap-state { justify-self: end; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; padding-top: 5px; }
+    .roadmap-state.complete { color: #8ce9b8; }
+
+    /* FAQ */
+    .faq-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 80px; }
+    .faq-layout h2 { font-size: clamp(32px, 3.8vw, 46px); line-height: 1.12; font-weight: 400; letter-spacing: -0.02em; margin: 17px 0; }
+    .faq-layout > div:first-child p { color: var(--muted); font-size: 14.5px; line-height: 1.7; max-width: 310px; }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: 0;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      text-align: left;
+      padding: 22px 0;
+      font-size: 15.5px;
+      font-weight: 500;
+    }
+    .faq-question span:last-child { color: var(--nav); font-size: 20px; transition: transform 0.3s var(--ease); flex-shrink: 0; }
+    .faq-question[aria-expanded="true"] span:last-child { transform: rotate(45deg); }
+    .faq-answer-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s var(--ease); }
+    .faq-answer-wrap.open { grid-template-rows: 1fr; }
+    .faq-answer { overflow: hidden; max-width: 650px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .faq-answer-inner { padding: 0 30px 22px 0; }
+
+    /* Closing & Footer */
+    .closing { padding: 96px 0; background: transparent; border-top: 1px solid var(--line); }
+    .closing-inner { display: flex; align-items: end; justify-content: space-between; gap: 40px; }
+    .closing h2 { max-width: 620px; font-size: clamp(34px, 4.2vw, 52px); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em; margin: 18px 0 12px; }
+    .closing p { color: var(--muted); font-size: 14.5px; max-width: 470px; margin: 0; line-height: 1.7; }
+    .closing .pill { padding: 0 28px; height: 50px; font-size: 16px; flex-shrink: 0; }
+
+    footer { position: relative; z-index: 4; padding: 32px 0; background: #050505; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-meta { color: var(--muted); font-size: 12.5px; }
+    .footer-right { color: var(--strip); font-size: 11px; letter-spacing: 0.08em; text-align: right; }
+
+    /* Scroll Reveal */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(34px) scale(0.985);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+      will-change: opacity, transform;
+    }
+    [data-reveal].is-visible { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* Section-to-section continuous scroll reveal */
+    section.content-section, .closing {
+      position: relative;
+      z-index: 4;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+    section.content-section > .container, .closing > .container {
+      position: relative;
+      z-index: 5;
+    }
+    .below-hero {
+      position: relative;
+      z-index: 4;
+      background: transparent;
+      overflow-x: clip;
+    }
+    .below-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+      opacity: 0.3;
+    }
+    #bgLines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .bg-ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-ambient::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, black 15%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, black 15%, transparent 100%);
+    }
+    .ambient-halo {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.6;
+      animation: haloDrift 18s ease-in-out infinite alternate;
+    }
+    .ambient-halo.one {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, #3b66f5, transparent 70%);
+      top: 15%;
+      left: -10%;
+    }
+    .ambient-halo.two {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, #7c94ff, transparent 70%);
+      bottom: 10%;
+      right: -8%;
+      animation-delay: -7s;
+    }
+    @keyframes haloDrift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(40px, -30px) scale(1.08); }
+    }
+
+    /* Hero Entrance Animations */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(calc(14 * var(--u))); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes riseNav {
+        from { opacity: 0; transform: translate(-50%, calc(-50% + 14 * var(--u))); }
+        to { opacity: 1; transform: translate(-50%, -50%); }
+      }
+      @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+      .brand, .pill-nav { animation: rise 0.8s var(--ease) both; }
+      .links { animation: riseNav 0.8s var(--ease) both; }
+      .headline { animation: rise 0.9s var(--ease) 0.06s both; }
+      .sub { animation: rise 0.9s var(--ease) 0.14s both; }
+      .pill-cta, .ghost { animation: rise 0.9s var(--ease) 0.22s both; }
+      .lg { animation: fade 1.1s ease 0.34s both; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .menu, .burger i, .menu-eyebrow, .menu-list li, .menu-foot { transition-duration: 0.001s !important; }
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* Portrait / Mobile & Tablet */
+    @media (max-aspect-ratio: 11/10) {
+      :root {
+        --m: min(100vw / 430, 1.34px);
+        --u: var(--m);
+        --h: var(--m);
+      }
+      .stage {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+      }
+      .plate-video {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: none;
+        object-fit: cover;
+        object-position: 43% center;
+      }
+      .plate::after {
+        background:
+          linear-gradient(to right, rgba(5,5,5,.86) 0%, rgba(5,5,5,.66) 42%, rgba(5,5,5,.20) 78%, rgba(5,5,5,.10) 100%),
+          linear-gradient(to bottom, rgba(5,5,5,.72) 0%, rgba(5,5,5,.34) 24%, rgba(5,5,5,.34) 56%, rgba(5,5,5,.80) 82%, rgba(5,5,5,.97) 94%, #050505 100%);
+      }
+      .links, .pill-nav { display: none; }
+      .burger { display: flex; }
+      .brand { position: relative; left: 0; top: 20px; width: 26px; height: 40px; }
+      .hero { margin-top: auto; margin-bottom: 40px; }
+      .headline, .sub, .pill-cta, .ghost { position: static; white-space: normal; }
+      .headline { font-size: calc(44 * var(--m)); line-height: 1.12; margin-bottom: 18px; }
+      .headline span { display: inline; }
+      .sub { font-size: calc(16 * var(--m)); line-height: 1.5; margin-bottom: 26px; }
+      .sub span { display: inline; }
+      .actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+      .pill-cta { height: 46px; padding: 0 22px; font-size: 16px; }
+      .ghost { font-size: 16px; }
+      .logos {
+        position: relative;
+        left: auto;
+        transform: none;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        padding-bottom: 24px;
+      }
+      .lg { position: static; font-size: 14px; }
+      .lg svg { width: 22px !important; height: 22px !important; }
+    }
+
+    @media (min-width: 600px) and (max-aspect-ratio: 11/10) {
+      :root {
+        --m: min(100vw / 860, 100vh / 760, 1.25px);
+        --u: var(--m);
+        --h: var(--m);
+      }
+      .plate-video { object-position: 44% center; }
+      .plate::after {
+        background:
+          linear-gradient(to right, rgba(5,5,5,.84) 0%, rgba(5,5,5,.60) 42%, rgba(5,5,5,.16) 78%, rgba(5,5,5,.06) 100%),
+          linear-gradient(to bottom, rgba(5,5,5,.66) 0%, rgba(5,5,5,.28) 24%, rgba(5,5,5,.30) 56%, rgba(5,5,5,.78) 82%, rgba(5,5,5,.96) 94%, #050505 100%);
+      }
+      .headline span { display: block; }
+      .logos { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (max-width: 850px) {
+      .dark-grid, .section-heading, .status-panel, .faq-layout, .process, .principle-grid, .metrics { grid-template-columns: 1fr; }
+      .principle { padding: 20px 0; }
+      .principle + .principle { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+      .process-card, .process-card + .process-card { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line); min-height: 0; }
+      .status-side { border-right: 0; border-bottom: 1px solid var(--line); }
+      .metric, .metric + .metric { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+      .roadmap-item { grid-template-columns: 1fr auto; gap: 8px 16px; }
+      .roadmap-phase { grid-column: 1 / -1; }
+      .closing-inner, .footer-inner { align-items: start; flex-direction: column; }
+      .footer-right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="plate">
+      <video class="plate-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_112712_da9d53df-6d27-4b12-bdf6-aa9dc2622bdf.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Biom Home">
+        <svg viewBox="0 0 31.5 48.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg1" x1="8" y1="0" x2="34.1" y2="28.9" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#9e9e9e"/>
+              <stop offset="0.28" stop-color="#a6a6a6"/>
+              <stop offset="0.34" stop-color="#a3a3a3"/>
+              <stop offset="0.40" stop-color="#3a3a3a"/>
+              <stop offset="0.55" stop-color="#414141"/>
+              <stop offset="0.60" stop-color="#7a7a7a"/>
+              <stop offset="0.68" stop-color="#8e8e8e"/>
+              <stop offset="0.80" stop-color="#a9a9a9"/>
+              <stop offset="0.95" stop-color="#c4c4c4"/>
+              <stop offset="1" stop-color="#cccccc"/>
+            </linearGradient>
+          </defs>
+          <path d="M21.5 0 L21.5 19.5 L31.5 19.5 L31.5 29 L10 48.5 L10 28.5 L0.5 28.5 L0.5 18.5 Z" fill="url(#bg1)"/>
+          <rect x="0.5" y="18.5" width="9" height="10" fill="#fdfdfd"/>
+          <rect x="22" y="19.5" width="9.5" height="9.5" fill="#fdfdfd"/>
+        </svg>
+      </a>
+
+      <nav class="links" aria-label="Primary">
+        <a href="#approach">Approach</a>
+        <a href="#protocol">Protocol</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="pill pill-nav" href="mailto:research@biom.network?subject=Biom%20research%20updates"><span>Request updates</span></a>
+
+      <button class="burger" id="burger" aria-expanded="false" aria-label="Open menu">
+        <i></i><i></i>
+      </button>
+    </header>
+
+    <nav class="menu" id="menu" aria-hidden="true">
+      <div class="menu-inner">
+        <p class="menu-eyebrow">Menu</p>
+        <ul class="menu-list">
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#protocol">Protocol</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <div class="menu-foot">
+          <a class="pill" href="mailto:research@biom.network?subject=Biom%20early%20access">Request early access</a>
+          <a class="ghost-m" href="#approach">Explore the approach</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="hero">
+      <h1 class="headline">
+        <span>Money should begin</span>
+        <span>with people.</span>
+      </h1>
+      <p class="sub">
+        <span>Biom is exploring a different model for digital currency: issuance linked</span>
+        <span>to a verified person, with a path to recover access when a device is lost.</span>
+      </p>
+      <div class="actions">
+        <a class="pill pill-cta" href="mailto:research@biom.network?subject=Biom%20early%20access"><span>Request early access</span></a>
+        <a class="ghost" href="#approach">Explore the approach</a>
+      </div>
+    </main>
+
+    <div class="logos" aria-hidden="true">
+      <div class="lg lg1">
+        <svg viewBox="0 0 30 31" fill="none">
+          <mask id="m1"><rect width="30" height="31" fill="#fff"/><circle cx="19.5" cy="10.5" r="5.1" fill="#000"/></mask>
+          <rect x="2" y="2.5" width="26" height="26" rx="5" fill="currentColor" mask="url(#m1)"/>
+        </svg>
+        <span>Biom Pilot</span>
+      </div>
+      <div class="lg lg2">
+        <svg viewBox="0 0 25 30" fill="none">
+          <rect x="1" y="2" width="5" height="26" rx="2.5" fill="currentColor"/>
+          <circle cx="16" cy="15" r="8" fill="currentColor"/>
+        </svg>
+        <span>Off-Chain Bio</span>
+      </div>
+      <div class="lg lg3">
+        <svg viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="3"/>
+          <path d="M9 14c2-4 8-4 10 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>100 BMI / Year</span>
+      </div>
+      <div class="lg lg4">
+        <svg viewBox="0 0 28 25.5" fill="none">
+          <path d="M2 16c4-8 8-8 12 0s8 8 12 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path d="M2 22c4-5 8-5 12 0s8 5 12 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>Account Recovery</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="below-hero">
+    <div class="below-bg" aria-hidden="true">
+      <div class="bg-ambient">
+        <div class="ambient-halo one"></div>
+        <div class="ambient-halo two"></div>
+      </div>
+      <canvas id="bgLines"></canvas>
+    </div>
+
+  <div class="principle-strip">
+    <div class="container principle-grid">
+      <div class="principle" data-reveal><b>One person, one allocation</b><span>Issuance is designed around human identity.</span></div>
+      <div class="principle" data-reveal style="transition-delay:0.08s"><b>Access beyond one device</b><span>A proposed process for account recovery.</span></div>
+      <div class="principle" data-reveal style="transition-delay:0.16s"><b>Privacy as a design constraint</b><span>Biometric verification is intended to stay off-chain.</span></div>
+    </div>
+  </div>
+
+  <section class="content-section" id="approach">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div><div class="eyebrow">The approach</div><h2>A simple idea. A difficult problem to solve well.</h2></div>
+        <p>Most digital assets are controlled by keys and devices. Biom's research asks whether issuance and recovery can instead be organised around a person's verified uniqueness—without exposing their identity to the network.</p>
+      </div>
+      <div class="process">
+        <article class="process-card" data-reveal>
+          <div class="process-top"><span class="process-number">01 — VERIFY</span><span class="process-icon" aria-hidden="true">◎</span></div>
+          <h3>Establish uniqueness</h3>
+          <p>The target design uses biometric liveness checks and privacy-preserving proofs to help establish that an enrollee is a unique person.</p>
+        </article>
+        <article class="process-card" data-reveal style="transition-delay:0.08s">
+          <div class="process-top"><span class="process-number">02 — ALLOCATE</span><span class="process-icon" aria-hidden="true">＋</span></div>
+          <h3>Issue on a schedule</h3>
+          <p>The proposed Universal Basic Biom model allocates 100 BMI per year over 60 years, subject to the protocol's final design.</p>
+        </article>
+        <article class="process-card" data-reveal style="transition-delay:0.16s">
+          <div class="process-top"><span class="process-number">03 — RECOVER</span><span class="process-icon" aria-hidden="true">↗</span></div>
+          <h3>Restore access</h3>
+          <p>A reviewed device-replacement process is intended to carry an existing balance and history forward, rather than issue a second allocation.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section alt" id="protocol">
+    <div class="container dark-grid">
+      <div data-reveal>
+        <div class="eyebrow">Design priorities</div>
+        <h2>Technology should protect the person using it.</h2>
+        <p class="dark-intro">These are the principles guiding the protocol's research and engineering—not claims that every capability is already live.</p>
+      </div>
+      <div class="feature-list">
+        <div class="feature-row" data-reveal><span class="feature-index">01</span><div><h3>Unique participation</h3><p>Reduce duplicate enrolment through liveness checks and privacy-preserving uniqueness proofs.</p></div></div>
+        <div class="feature-row" data-reveal style="transition-delay:0.06s"><span class="feature-index">02</span><div><h3>Biometric privacy</h3><p>The target architecture keeps raw biometric information off-chain and limits what the network needs to verify.</p></div></div>
+        <div class="feature-row" data-reveal style="transition-delay:0.12s"><span class="feature-index">03</span><div><h3>Account continuity</h3><p>Design recovery around controlled replacement and retirement of a lost device, without creating a new allocation.</p></div></div>
+        <div class="feature-row" data-reveal style="transition-delay:0.18s"><span class="feature-index">04</span><div><h3>Lower-energy operation</h3><p>The proposed network avoids proof-of-work mining. Consensus and performance choices remain subject to implementation and testing.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div><div class="eyebrow">Where things stand</div><h2>Research first. Claims backed by progress.</h2></div>
+        <p>Biom is not yet a public currency. The current release is a controlled demonstration, and the capabilities described on this page include proposed designs and future milestones.</p>
+      </div>
+      <div class="status-panel" data-reveal>
+        <div class="status-side">
+          <span class="status-pill">Current stage</span>
+          <h3>Standalone research pilot</h3>
+          <p>The current MERN release uses fictional participants and test units in a controlled local demonstration.</p>
+        </div>
+        <div class="status-details">
+          <h4>What that means today</h4>
+          <ul>
+            <li>No real biometric data is collected in the current demonstration.</li>
+            <li>No real-money transactions or live blockchain settlement are involved.</li>
+            <li>Biometric deduplication and the full privacy architecture remain future work.</li>
+            <li>Regulatory reviews, independent audits and live deployment are not represented as completed.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section alt">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div><div class="eyebrow">Proposed allocation model</div><h2>The numbers behind the current design.</h2></div>
+        <p>These figures describe the present research model. They are not a promise of market value, returns, redemption or future purchasing power.</p>
+      </div>
+      <div class="metrics">
+        <div class="metric" data-reveal><span class="metric-label">Proposed maximum supply</span><strong data-count="21" data-suffix="B">21B</strong><small>BMI units</small></div>
+        <div class="metric" data-reveal style="transition-delay:0.08s"><span class="metric-label">Annual allocation</span><strong data-count="100" data-suffix="">100</strong><small>BMI per person, per year</small></div>
+        <div class="metric" data-reveal style="transition-delay:0.16s"><span class="metric-label">Lifetime allocation</span><strong data-count="6000" data-suffix="" data-comma="true">6,000</strong><small>BMI over 60 years</small></div>
+      </div>
+      <p class="economics-note" data-reveal>BMI has no exchange or redemption value in the current test phase. Supply, fees, reserve mechanics and other token parameters remain subject to research, implementation and review.</p>
+    </div>
+  </section>
+
+  <section class="content-section" id="roadmap">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div><div class="eyebrow">Development path</div><h2>What needs to happen next.</h2></div>
+        <p>The roadmap is a sequence of intended work, not a list of delivered features or confirmed partnerships.</p>
+      </div>
+      <div class="roadmap">
+        <div class="roadmap-item" data-reveal><span class="roadmap-phase">PHASE 0–1</span><div><h3>Discovery and design</h3><p>Feasibility model, tokenomics, privacy impact assessment and initial legal review.</p></div><span class="roadmap-state complete">Listed complete</span></div>
+        <div class="roadmap-item" data-reveal style="transition-delay:0.05s"><span class="roadmap-phase">PHASE 2</span><div><h3>Prototype</h3><p>Prototype the proposed rollup and identity-verification components; test liveness and recovery flows.</p></div><span class="roadmap-state">Planned</span></div>
+        <div class="roadmap-item" data-reveal style="transition-delay:0.1s"><span class="roadmap-phase">PHASE 3</span><div><h3>Limited pilot</h3><p>Evaluate selected remittance corridors, settlement experience and relevant regulatory sandbox pathways.</p></div><span class="roadmap-state">Planned</span></div>
+        <div class="roadmap-item" data-reveal style="transition-delay:0.15s"><span class="roadmap-phase">PHASE 4</span><div><h3>Network launch readiness</h3><p>Open onboarding only after independent security review, operational readiness and applicable approvals.</p></div><span class="roadmap-state">Planned</span></div>
+        <div class="roadmap-item" data-reveal style="transition-delay:0.2s"><span class="roadmap-phase">PHASE 5–7</span><div><h3>Scale and governance</h3><p>Explore integrations, governance, infrastructure and longer-term network architecture.</p></div><span class="roadmap-state">Planned</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section alt" id="faq">
+    <div class="container faq-layout">
+      <div data-reveal><div class="eyebrow">Questions</div><h2>Clear answers, no fine-print surprises.</h2><p>Biom is a research programme. The distinction between the current demonstration and the proposed protocol matters.</p></div>
+      <div data-reveal>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>Is Biom live?</span><span aria-hidden="true">＋</span></button>
+          <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">No. Biom is in a standalone research pilot. The current MERN release is a controlled local demonstration using fictional participants and test units. It does not involve real biometrics, real money or live blockchain settlement.</div></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>What happens if I lose my phone?</span><span aria-hidden="true">＋</span></button>
+          <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">The proposed recovery flow has an operator submit a replacement request for review. If approved, the new device would become active and the old device would be retired, while the existing balance and history carry over. This flow is not yet a live public service.</div></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>How would Biom prevent duplicate enrolment?</span><span aria-hidden="true">＋</span></button>
+          <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">The target design combines biometric liveness checks with a privacy-preserving uniqueness proof. Full biometric deduplication is still a future milestone. The current pilot only enforces one active device per participant ID.</div></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>Is biometric information stored on-chain?</span><span aria-hidden="true">＋</span></button>
+          <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">The proposed architecture is designed to keep raw biometric information off-chain and use cryptographic proofs for verification. The complete storage, security and privacy architecture has not yet been deployed or independently validated.</div></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>What is BMI worth?</span><span aria-hidden="true">＋</span></button>
+          <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">BMI has no exchange or redemption value in the current test phase. No market price or return is promised. Any future use would depend on implementation, adoption, legal requirements and market conditions.</div></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>Which regulatory approvals does Biom have?</span><span aria-hidden="true">＋</span></button>
+          <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">This page does not claim that Biom has received regulatory approval. Legal analysis and any applicable regulatory applications are planned workstreams; requirements will depend on the jurisdictions and services ultimately pursued.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="join">
+    <div class="container closing-inner" data-reveal>
+      <div>
+        <div class="eyebrow">Follow the research</div>
+        <h2>Help shape a more human approach to digital money.</h2>
+        <p>Get updates as the research develops and learn when the programme is ready to involve a wider group of participants.</p>
+      </div>
+      <a class="pill" href="mailto:research@biom.network?subject=Biom%20research%20updates">Contact the research team</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-meta">biom · A digital currency research programme · December 2026</div>
+      <div class="footer-right">RESEARCH PILOT · NOT A LIVE CURRENCY</div>
+    </div>
+  </footer>
+  </div>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+
+    function setOpen(open) {
+      stage.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.setAttribute('aria-hidden', String(!open));
+    }
+
+    burger.addEventListener('click', () => setOpen(!stage.classList.contains('is-open')));
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && stage.classList.contains('is-open')) setOpen(false);
+    });
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth / window.innerHeight > 1.1 && stage.classList.contains('is-open')) setOpen(false);
+    });
+
+    // Smooth FAQ accordion
+    document.querySelectorAll('.faq-question').forEach((button) => {
+      button.addEventListener('click', () => {
+        const isOpen = button.getAttribute('aria-expanded') === 'true';
+        document.querySelectorAll('.faq-question').forEach((item) => {
+          item.setAttribute('aria-expanded', 'false');
+          item.nextElementSibling.classList.remove('open');
+        });
+        if (!isOpen) {
+          button.setAttribute('aria-expanded', 'true');
+          button.nextElementSibling.classList.add('open');
+        }
+      });
+    });
+
+    // Scroll reveal observer
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
+
+    // Continuous scroll-driven motion for hero & every section
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const sections = Array.from(document.querySelectorAll('section.content-section, .closing'));
+      let ticking = false;
+
+      const updateScrollMotion = () => {
+        const y = window.scrollY;
+        const vh = window.innerHeight || 900;
+
+        // 1. Sticky hero scales down as next section slides over it (stays opaque)
+        const heroP = Math.min(1, Math.max(0, y / vh));
+        stage.style.transform = `scale(${(1 - heroP * 0.06).toFixed(4)})`;
+
+        // 2. Each section glides up, scales in, and fades in continuously as it enters
+        sections.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.55)));
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const ty = (1 - eased) * 56;
+          const sc = 0.96 + eased * 0.04;
+          const op = 0.15 + eased * 0.85;
+          sec.style.transform = `translateY(${ty.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+          sec.style.opacity = op.toFixed(3);
+        });
+
+        ticking = false;
+      };
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(updateScrollMotion);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateScrollMotion();
+    }
+
+    // Subtle random running lines in background
+    const bgCanvas = document.getElementById('bgLines');
+    if (bgCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const bctx = bgCanvas.getContext('2d');
+      let bw = 0, bh = 0;
+      const resizeBg = () => {
+        bw = bgCanvas.width = window.innerWidth;
+        bh = bgCanvas.height = window.innerHeight;
+      };
+      resizeBg();
+      window.addEventListener('resize', resizeBg);
+
+      const lines = [];
+      const spawnLine = () => {
+        const horiz = Math.random() > 0.35;
+        const len = 90 + Math.random() * 180;
+        const speed = (1.4 + Math.random() * 2.4) * (Math.random() > 0.5 ? 1 : -1);
+        const alpha = 0.35 + Math.random() * 0.25;
+        if (horiz) {
+          lines.push({
+            horiz: true,
+            x: speed > 0 ? -len : bw + len,
+            y: Math.random() * bh,
+            len,
+            speed,
+            alpha
+          });
+        } else {
+          lines.push({
+            horiz: false,
+            x: Math.random() * bw,
+            y: speed > 0 ? -len : bh + len,
+            len,
+            speed,
+            alpha
+          });
+        }
+      };
+
+      for (let i = 0; i < 6; i++) spawnLine();
+
+      const drawLines = () => {
+        bctx.clearRect(0, 0, bw, bh);
+        if (lines.length < 9 && Math.random() < 0.03) spawnLine();
+
+        for (let i = lines.length - 1; i >= 0; i--) {
+          const l = lines[i];
+          if (l.horiz) {
+            l.x += l.speed;
+            const grad = bctx.createLinearGradient(
+              l.speed > 0 ? l.x - l.len : l.x + l.len, l.y,
+              l.x, l.y
+            );
+            grad.addColorStop(0, 'rgba(255,255,255,0)');
+            grad.addColorStop(1, `rgba(255,255,255,${l.alpha})`);
+            bctx.strokeStyle = grad;
+            bctx.lineWidth = 1;
+            bctx.beginPath();
+            bctx.moveTo(l.speed > 0 ? l.x - l.len : l.x + l.len, l.y);
+            bctx.lineTo(l.x, l.y);
+            bctx.stroke();
+            if ((l.speed > 0 && l.x - l.len > bw) || (l.speed < 0 && l.x + l.len < 0)) {
+              lines.splice(i, 1);
+            }
+          } else {
+            l.y += l.speed;
+            const grad = bctx.createLinearGradient(
+              l.x, l.speed > 0 ? l.y - l.len : l.y + l.len,
+              l.x, l.y
+            );
+            grad.addColorStop(0, 'rgba(255,255,255,0)');
+            grad.addColorStop(1, `rgba(255,255,255,${l.alpha})`);
+            bctx.strokeStyle = grad;
+            bctx.lineWidth = 1;
+            bctx.beginPath();
+            bctx.moveTo(l.x, l.speed > 0 ? l.y - l.len : l.y + l.len);
+            bctx.lineTo(l.x, l.y);
+            bctx.stroke();
+            if ((l.speed > 0 && l.y - l.len > bh) || (l.speed < 0 && l.y + l.len < 0)) {
+              lines.splice(i, 1);
+            }
+          }
+        }
+        requestAnimationFrame(drawLines);
+      };
+      requestAnimationFrame(drawLines);
+    }
+
+    // Animated number counters
+    const animateCount = (el) => {
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      const useComma = el.dataset.comma === 'true';
+      const duration = 1100;
+      const start = performance.now();
+
+      const step = (now) => {
+        const elapsed = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - elapsed, 3);
+        const current = Math.round(target * eased);
+        el.textContent = (useComma ? current.toLocaleString() : current) + suffix;
+        if (elapsed < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const countObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach((el) => countObserver.observe(el));
+  </script>
+</body>
+</html>
