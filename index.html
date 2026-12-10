@@ -918,6 +918,449 @@
     @media (max-width: 850px) {
       #scifi-orb { width: 260px; height: 260px; right: -90px; opacity: 0.14; }
     }
+
+    /* Scroll-driven section sci-fi lock-on & sweep */
+    section.content-section {
+      position: relative;
+      overflow-x: clip;
+    }
+    section.content-section.is-active::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(158, 231, 255, 0.75), transparent);
+      animation: scifiSweep 1.4s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes scifiSweep {
+      0% { transform: translateX(-100%); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateX(100%); opacity: 0; }
+    }
+    [data-reveal] {
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(22px) scale(0.985);
+    }
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .scifi-visual-banner {
+      position: relative;
+      border: 1px solid rgba(158, 231, 255, 0.22);
+      background: #050505;
+      overflow: hidden;
+      margin-bottom: 36px;
+      aspect-ratio: 21 / 9;
+    }
+    .scifi-visual-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: transform;
+      filter: contrast(1.06) brightness(0.92);
+    }
+    .scifi-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5,5,5,0.18) 0%, rgba(5,5,5,0.72) 100%);
+      pointer-events: none;
+    }
+    .scifi-visual-tag {
+      position: absolute;
+      left: 20px;
+      bottom: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9ee7ff;
+      background: rgba(5, 5, 5, 0.72);
+      border: 1px solid rgba(158, 231, 255, 0.3);
+      padding: 6px 12px;
+      backdrop-filter: blur(8px);
+    }
+    .scifi-inline-card {
+      margin-top: 28px;
+      border: 1px solid rgba(158, 231, 255, 0.2);
+      background: rgba(10, 10, 10, 0.75);
+      padding: 18px;
+      position: relative;
+    }
+    .scifi-inline-card svg { width: 100%; height: auto; display: block; }
+    .scifi-draw-path {
+      stroke-dasharray: 640;
+      stroke-dashoffset: 640;
+      transition: stroke-dashoffset 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    section.is-active .scifi-draw-path {
+      stroke-dashoffset: 0;
+    }
+    .process-card, .roadmap-item, .boundary-card, .hud-cell, .hud-panel, .scifi-inline-card {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+    }
+    .process-card:hover, .boundary-card:hover, .hud-panel:hover, .scifi-inline-card:hover {
+      border-color: rgba(158, 231, 255, 0.38);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(158, 231, 255, 0.08);
+      transform: translateY(-3px);
+    }
+    .hud-cell:hover {
+      background: rgba(158, 231, 255, 0.03);
+    }
+
+    /* Futuristic ambient scanline & section HUD glow */
+    section.content-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(158, 231, 255, 0.015) 4px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+    section.content-section > .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Ambient atmospheric lighting */
+    #scifi-ambient {
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(600px circle at 20% 25%, rgba(158, 231, 255, 0.045), transparent 60%),
+        radial-gradient(500px circle at 80% 70%, rgba(158, 231, 255, 0.035), transparent 60%);
+      animation: ambientDrift 22s ease-in-out infinite alternate;
+    }
+    @keyframes ambientDrift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      100% { transform: translate3d(2%, 2%, 0) scale(1.04); }
+    }
+
+    /* Hero scanning light & refined CTA glow */
+    .headline { position: relative; }
+    .headline::before {
+      content: '';
+      position: absolute;
+      inset: -12% -6%;
+      background: linear-gradient(90deg, transparent 0%, rgba(158, 231, 255, 0.08) 50%, transparent 100%);
+      transform: translateX(-100%);
+      animation: heroScan 5.5s cubic-bezier(0.16, 1, 0.3, 1) 0.6s infinite;
+      pointer-events: none;
+    }
+    @keyframes heroScan {
+      0%, 60% { transform: translateX(-100%); opacity: 0; }
+      75% { opacity: 1; }
+      100% { transform: translateX(100%); opacity: 0; }
+    }
+    .pill-cta:hover {
+      box-shadow: 0 0 28px rgba(158, 231, 255, 0.28), 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Restrained cursor-reactive HUD sheen */
+    .hud-panel, .scifi-inline-card {
+      background-image:
+        radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(158, 231, 255, 0.065), transparent 70%),
+        radial-gradient(rgba(158, 231, 255, 0.06) 1px, transparent 1px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #scifi-ambient, .headline::before, .scifi-dash, .scifi-spin, .scifi-spin-rev, .hud-dot {
+        animation: none !important;
+      }
+      section.content-section.is-active::after {
+        animation: none !important;
+      }
+      .scifi-draw-path {
+        transition: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+
+    /* ============================================================
+       FUTURESCAPE — sci-fi visual section (fx-*)
+       ============================================================ */
+    .fx-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+
+    /* Framed visual with HUD corner brackets */
+    .fx-frame {
+      position: relative;
+      border: 1px solid rgba(158, 231, 255, 0.22);
+      background: #050505;
+      overflow: hidden;
+    }
+    .fx-frame::before, .fx-frame::after {
+      content: '';
+      position: absolute;
+      width: 18px; height: 18px;
+      border: 1px solid #9ee7ff;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .fx-frame::before { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
+    .fx-frame::after { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+
+    .fx-core {
+      aspect-ratio: 1 / 1;
+      min-height: 360px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(158, 231, 255, 0.10), rgba(5, 5, 5, 0) 62%),
+        #050505;
+    }
+    .fx-core canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      display: block;
+    }
+    .fx-hud {
+      position: absolute;
+      z-index: 2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9ee7ff;
+      pointer-events: none;
+    }
+    .fx-hud.tl { top: 20px; left: 30px; }
+    .fx-hud.tr { top: 20px; right: 30px; text-align: right; color: var(--muted); }
+    .fx-hud.bl { bottom: 20px; left: 30px; display: flex; align-items: center; gap: 8px; color: var(--nav); }
+    .fx-hud.br { bottom: 20px; right: 30px; color: var(--muted); }
+    .fx-live {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #9ee7ff;
+      box-shadow: 0 0 10px #9ee7ff;
+      animation: fxBlink 1.6s ease-in-out infinite;
+    }
+    @keyframes fxBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    .fx-term {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.85;
+      color: var(--nav);
+      min-height: 190px;
+      white-space: pre-wrap;
+    }
+    .fx-term .ok { color: #9ee7ff; }
+    .fx-term .dim { color: var(--muted); }
+    .fx-caret {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: #9ee7ff;
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: fxBlink 0.9s steps(1) infinite;
+    }
+
+    .fx-meters { display: grid; gap: 16px; }
+    .fx-meter-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .fx-meter-row b { color: #9ee7ff; font-weight: 500; }
+    .fx-meter {
+      grid-column: 1 / -1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      position: relative;
+      overflow: hidden;
+    }
+    .fx-meter i {
+      position: absolute; inset: 0 auto 0 0;
+      width: 40%;
+      background: linear-gradient(90deg, rgba(158, 231, 255, 0.15), #9ee7ff);
+      box-shadow: 0 0 12px rgba(158, 231, 255, 0.5);
+      animation: fxMeter 5s ease-in-out infinite alternate;
+    }
+    .fx-meter:nth-of-type(2) i { animation-duration: 7s; animation-delay: -2s; }
+    .fx-meter-row:nth-child(2) .fx-meter i { animation-duration: 6.4s; animation-delay: -1.5s; }
+    .fx-meter-row:nth-child(3) .fx-meter i { animation-duration: 8.2s; animation-delay: -3.5s; }
+    @keyframes fxMeter { 0% { width: 28%; } 100% { width: 92%; } }
+
+    /* Ticker */
+    .fx-ticker {
+      margin: 24px 0 0;
+      border-top: 1px solid rgba(158, 231, 255, 0.18);
+      border-bottom: 1px solid rgba(158, 231, 255, 0.18);
+      overflow: hidden;
+      position: relative;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .fx-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: fxTicker 38s linear infinite;
+    }
+    .fx-ticker:hover .fx-ticker-track { animation-play-state: paused; }
+    .fx-ticker span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--nav);
+      padding: 14px 28px;
+      white-space: nowrap;
+    }
+    .fx-ticker span::before { content: '◆'; color: #9ee7ff; margin-right: 28px; font-size: 8px; vertical-align: 2px; }
+    @keyframes fxTicker { to { transform: translateX(-50%); } }
+
+    /* Image-style cards (generated art, no image files needed) */
+    .fx-card {
+      border: 1px solid rgba(158, 231, 255, 0.2);
+      background: rgba(10, 10, 10, 0.75);
+      position: relative;
+      transition: transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .fx-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(158, 231, 255, 0.4);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 28px rgba(158, 231, 255, 0.08);
+    }
+    .fx-art {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, rgba(158, 231, 255, 0.08), #050505 72%);
+      border-bottom: 1px solid rgba(158, 231, 255, 0.16);
+    }
+    .fx-art svg { width: 100%; height: 100%; display: block; transition: transform 0.8s var(--ease); }
+    .fx-card:hover .fx-art svg, .fx-card:hover .fx-art .fx-grid3d { transform: scale(1.05); }
+    .fx-art::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(158, 231, 255, 0.16) 50%, transparent 100%);
+      height: 40%;
+      transform: translateY(-120%);
+      pointer-events: none;
+      opacity: 0;
+    }
+    .fx-card:hover .fx-art::after { animation: fxSweep 1.3s ease-out; }
+    @keyframes fxSweep {
+      0% { transform: translateY(-120%); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(300%); opacity: 0; }
+    }
+    .fx-cap { padding: 18px 20px 22px; }
+    .fx-cap .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #9ee7ff; margin-bottom: 8px;
+    }
+    .fx-cap h3 { margin: 0 0 8px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
+    .fx-cap p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
+
+    /* SVG motion helpers */
+    .fx-rot { transform-box: fill-box; transform-origin: center; animation: fxSpin 30s linear infinite; }
+    .fx-rot.rev { animation-direction: reverse; animation-duration: 20s; }
+    .fx-rot.slow { animation-duration: 60s; }
+    @keyframes fxSpin { to { transform: rotate(360deg); } }
+    .fx-scanline { animation: fxScan 3.6s ease-in-out infinite alternate; }
+    @keyframes fxScan { from { transform: translateY(-86px); } to { transform: translateY(86px); } }
+    .fx-pulse { animation: fxNode 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes fxNode { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.5); } }
+
+    /* CSS-only 3D terrain card */
+    .fx-terrain { background: linear-gradient(180deg, #050505 0%, #07121a 62%, #050505 100%); }
+    .fx-sun {
+      position: absolute;
+      left: 50%; top: 14%;
+      width: 34%; aspect-ratio: 1;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ffffff 0%, #9ee7ff 55%, rgba(158, 231, 255, 0.2) 100%);
+      box-shadow: 0 0 60px rgba(158, 231, 255, 0.45);
+      -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 9%, transparent 9% 12%);
+      mask-image: repeating-linear-gradient(180deg, #000 0 9%, transparent 9% 12%);
+      animation: fxSun 6s ease-in-out infinite alternate;
+    }
+    @keyframes fxSun { from { filter: brightness(0.85); } to { filter: brightness(1.15); } }
+    .fx-mount {
+      position: absolute; left: 0; right: 0; top: 46%; height: 16%;
+      background: #050505;
+      clip-path: polygon(0 100%, 0 60%, 10% 30%, 18% 55%, 28% 10%, 38% 50%, 47% 25%, 56% 58%, 66% 5%, 76% 48%, 86% 28%, 94% 52%, 100% 38%, 100% 100%);
+      border-bottom: 1px solid rgba(158, 231, 255, 0.5);
+    }
+    .fx-plane {
+      position: absolute; left: -50%; right: -50%; top: 62%; bottom: -30%;
+      perspective: 260px;
+      overflow: hidden;
+    }
+    .fx-grid3d {
+      position: absolute; inset: 0;
+      transform: rotateX(62deg);
+      transform-origin: 50% 0;
+      background-image:
+        linear-gradient(rgba(158, 231, 255, 0.55) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(158, 231, 255, 0.55) 1px, transparent 1px);
+      background-size: 44px 44px;
+      animation: fxGrid 2.4s linear infinite;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+    }
+    @keyframes fxGrid { to { background-position: 0 44px, 0 0; } }
+
+    /* Glitch label */
+    .fx-glitch { position: relative; display: inline-block; }
+    .fx-glitch::before, .fx-glitch::after {
+      content: attr(data-text);
+      position: absolute; left: 0; top: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .fx-glitch::before { color: #9ee7ff; animation: fxGlitchA 6s steps(1) infinite; }
+    .fx-glitch::after { color: #ffffff; animation: fxGlitchB 6s steps(1) infinite; }
+    @keyframes fxGlitchA {
+      0%, 92%, 100% { opacity: 0; transform: none; }
+      93% { opacity: 0.8; transform: translate(-2px, 1px); clip-path: inset(10% 0 55% 0); }
+      95% { opacity: 0.8; transform: translate(2px, -1px); clip-path: inset(60% 0 8% 0); }
+      97% { opacity: 0; }
+    }
+    @keyframes fxGlitchB {
+      0%, 93%, 100% { opacity: 0; transform: none; }
+      94% { opacity: 0.6; transform: translate(2px, 0); clip-path: inset(40% 0 30% 0); }
+      96% { opacity: 0; }
+    }
+
+    /* Futurescape visuals, placed inside existing sections */
+    .fx-core.fx-banner { aspect-ratio: auto; height: 440px; min-height: 0; margin-bottom: 32px; }
+    .fx-add { margin-top: 24px; }
+    .fx-card.fx-wide { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; margin-bottom: 32px; }
+    .fx-wide .fx-art { aspect-ratio: 16 / 9; height: 100%; border-bottom: 0; border-right: 1px solid rgba(158, 231, 255, 0.16); }
+    .fx-wide .fx-cap { padding: 28px 32px; }
+    .fx-ticker.fx-in { margin: 0 0 36px; }
+
+    @media (max-width: 900px) {
+      .fx-core.fx-banner { height: 320px; }
+      .fx-card.fx-wide { grid-template-columns: 1fr; }
+      .fx-wide .fx-art { border-right: 0; }
+      .fx-hud.br { display: none; }
+      .scifi-grid > * { min-width: 0; }
+      .data-table-wrap { overflow-x: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fx-live, .fx-caret, .fx-meter i, .fx-ticker-track, .fx-rot, .fx-scanline, .fx-pulse,
+      .fx-sun, .fx-grid3d, .fx-glitch::before, .fx-glitch::after { animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1048,8 +1491,28 @@
   <section class="content-section" id="approach">
     <div class="container">
       <div class="section-heading" data-reveal>
-        <div><div class="eyebrow">The approach</div><h2>A simple idea. A difficult problem to solve well.</h2></div>
+        <div><div class="eyebrow">World-first architecture</div><h2>A new category of money. Built for humans, not hardware.</h2></div>
         <p>Most digital assets are controlled by keys and devices. Biom's research asks whether issuance and recovery can instead be organised around a person's verified uniqueness—without exposing their identity to the network.</p>
+      </div>
+      <div class="fx-frame fx-core fx-banner" data-reveal id="fxCoreFrame">
+          <canvas id="fxCore" aria-label="Animated holographic core with orbital rings"></canvas>
+          <div class="fx-hud tl">BIOM CORE // 01</div>
+          <div class="fx-hud tr">ROT <span id="fxRot">000.0</span>°</div>
+          <div class="fx-hud bl"><span class="fx-live"></span>Illustrative render</div>
+          <div class="fx-hud br">Move cursor to tilt</div>
+        </div>
+      <div class="scifi-inline-card" style="margin-top: 0; margin-bottom: 32px;" data-reveal>
+        <div class="hud-panel-title" style="margin-bottom: 10px;">Human-Anchored Issuance Pipeline <span>FIRST IN THE WORLD</span></div>
+        <svg viewBox="0 0 760 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Human-anchored issuance pipeline">
+          <line x1="150" y1="36" x2="310" y2="36" stroke="rgba(158,231,255,0.55)" stroke-width="1.4" class="scifi-dash"/>
+          <line x1="450" y1="36" x2="610" y2="36" stroke="rgba(158,231,255,0.55)" stroke-width="1.4" class="scifi-dash"/>
+          <rect x="20" y="14" width="130" height="44" rx="4" fill="#0b0d10" stroke="rgba(158,231,255,0.35)"/>
+          <text x="85" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-family="ui-monospace, monospace">01 · PERSON</text>
+          <rect x="310" y="14" width="140" height="44" rx="4" fill="#0b0d10" stroke="rgba(158,231,255,0.5)"/>
+          <text x="380" y="40" text-anchor="middle" fill="#9ee7ff" font-size="11" font-family="ui-monospace, monospace">02 · LEDGER</text>
+          <rect x="610" y="14" width="130" height="44" rx="4" fill="#0b0d10" stroke="rgba(158,231,255,0.35)"/>
+          <text x="675" y="40" text-anchor="middle" fill="#ffffff" font-size="11" font-family="ui-monospace, monospace">03 · RECOVERY</text>
+        </svg>
       </div>
       <div class="process">
         <article class="process-card" data-reveal>
@@ -1074,9 +1537,25 @@
   <section class="content-section alt" id="protocol">
     <div class="container dark-grid">
       <div data-reveal>
-        <div class="eyebrow">Design priorities</div>
-        <h2>Technology should protect the person using it.</h2>
+        <div class="eyebrow">First-principles protocol</div>
+        <h2>Zero-trust recovery. Mathematical scarcity.</h2>
         <p class="dark-intro">These are the principles guiding the protocol's research and engineering—not claims that every capability is already live.</p>
+        <div class="scifi-inline-card" data-reveal>
+          <div class="hud-panel-title" style="margin-bottom: 12px;">Zero-Trust Recovery Flow <span>HOLD // HANDOFF</span></div>
+          <svg viewBox="0 0 420 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Zero-trust device recovery flow">
+            <line x1="76" y1="52" x2="210" y2="52" stroke="rgba(255,255,255,0.25)" stroke-width="1.2" class="scifi-dash"/>
+            <line x1="210" y1="52" x2="344" y2="52" stroke="rgba(158,231,255,0.65)" stroke-width="1.5" class="scifi-dash"/>
+            <rect x="16" y="26" width="100" height="52" rx="4" fill="#0b0d10" stroke="rgba(255,255,255,0.18)"/>
+            <text x="66" y="48" text-anchor="middle" fill="#9a9a9a" font-size="10" font-family="ui-monospace, monospace">OLD DEVICE</text>
+            <text x="66" y="64" text-anchor="middle" fill="#ff7b7b" font-size="9.5" font-family="ui-monospace, monospace">REVOKED</text>
+            <circle cx="210" cy="52" r="22" fill="#0b0d10" stroke="rgba(158,231,255,0.5)"/>
+            <circle cx="210" cy="52" r="15" stroke="rgba(158,231,255,0.3)" stroke-dasharray="3 3" class="scifi-spin"/>
+            <text x="210" y="55" text-anchor="middle" fill="#9ee7ff" font-size="9" font-family="ui-monospace, monospace">HOLD</text>
+            <rect x="304" y="26" width="100" height="52" rx="4" fill="#0b0d10" stroke="rgba(158,231,255,0.45)"/>
+            <text x="354" y="48" text-anchor="middle" fill="#ffffff" font-size="10" font-family="ui-monospace, monospace">NEW DEVICE</text>
+            <text x="354" y="64" text-anchor="middle" fill="#9ee7ff" font-size="9.5" font-family="ui-monospace, monospace">ACTIVE</text>
+          </svg>
+        </div>
       </div>
       <div class="feature-list">
         <div class="feature-row" data-reveal><span class="feature-index">01</span><div><h3>Unique participation</h3><p>Reduce duplicate enrolment through liveness checks and privacy-preserving uniqueness proofs.</p></div></div>
@@ -1109,6 +1588,14 @@
           </ul>
         </div>
       </div>
+      <div class="hud-panel fx-add" data-reveal>
+            <div class="hud-panel-title">System Pulse <span>ILLUSTRATIVE · NOT LIVE</span></div>
+            <div class="fx-meters">
+              <div class="fx-meter-row"><span>Uniqueness anchor</span><b>SYNC</b><div class="fx-meter"><i></i></div></div>
+              <div class="fx-meter-row"><span>Receipt replay</span><b>SYNC</b><div class="fx-meter"><i></i></div></div>
+              <div class="fx-meter-row"><span>Recovery handoff</span><b>ARMED</b><div class="fx-meter"><i></i></div></div>
+            </div>
+          </div>
     </div>
   </section>
 
@@ -1118,6 +1605,14 @@
         <div><div class="eyebrow">Proposed allocation model</div><h2>The numbers behind the current design.</h2></div>
         <p>These figures describe the present research model. They are not a promise of market value, returns, redemption or future purchasing power.</p>
       </div>
+      <article class="fx-card fx-wide" data-reveal>
+          <div class="fx-art"><svg id="fxNet" viewBox="0 0 400 300" role="img" aria-label="Ledger constellation network visual"></svg></div>
+          <div class="fx-cap">
+            <div class="tag">FIG. 02 // LEDGER · ILLUSTRATIVE</div>
+            <h3>Ledger constellation</h3>
+            <p>Receipts travel between nodes and replay deterministically into the same balance every time.</p>
+          </div>
+        </article>
       <div class="metrics">
         <div class="metric" data-reveal><span class="metric-label">Proposed maximum supply</span><strong data-count="21" data-suffix="B">21B</strong><small>BMI units</small></div>
         <div class="metric" data-reveal style="transition-delay:0.08s"><span class="metric-label">Annual allocation</span><strong data-count="100" data-suffix="">100</strong><small>BMI per person, per year</small></div>
@@ -1133,6 +1628,33 @@
         <div><div class="eyebrow">Development path</div><h2>What needs to happen next.</h2></div>
         <p>The roadmap is a sequence of intended work, not a list of delivered features or confirmed partnerships.</p>
       </div>
+      <div class="scifi-inline-card" style="margin-top: 0; margin-bottom: 28px;" data-reveal>
+        <div class="hud-panel-title" style="margin-bottom: 10px;">4-Gate Release Trajectory <span>EVIDENCE-GATED</span></div>
+        <svg viewBox="0 0 760 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="4-gate release trajectory">
+          <line x1="60" y1="32" x2="700" y2="32" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+          <line x1="60" y1="32" x2="700" y2="32" stroke="#9ee7ff" stroke-width="1.8" class="scifi-draw-path"/>
+          <circle cx="60" cy="32" r="5" fill="#9ee7ff"/>
+          <circle cx="273" cy="32" r="5" fill="#0b0d10" stroke="#9ee7ff" stroke-width="1.5"/>
+          <circle cx="486" cy="32" r="5" fill="#0b0d10" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+          <circle cx="700" cy="32" r="5" fill="#0b0d10" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+          <text x="60" y="54" text-anchor="middle" fill="#9ee7ff" font-size="9.5" font-family="ui-monospace, monospace">HANDSET</text>
+          <text x="273" y="54" text-anchor="middle" fill="#ffffff" font-size="9.5" font-family="ui-monospace, monospace">FIELD STUDY</text>
+          <text x="486" y="54" text-anchor="middle" fill="#9a9a9a" font-size="9.5" font-family="ui-monospace, monospace">RESTRICTED</text>
+          <text x="700" y="54" text-anchor="middle" fill="#9a9a9a" font-size="9.5" font-family="ui-monospace, monospace">LIVE</text>
+        </svg>
+      </div>
+      <article class="fx-card fx-wide" data-reveal>
+          <div class="fx-art fx-terrain" role="img" aria-label="Wireframe horizon terrain visual">
+            <div class="fx-sun"></div>
+            <div class="fx-mount"></div>
+            <div class="fx-plane"><div class="fx-grid3d"></div></div>
+          </div>
+          <div class="fx-cap">
+            <div class="tag">FIG. 03 // HORIZON · ILLUSTRATIVE</div>
+            <h3>Evidence horizon</h3>
+            <p>Each release gate moves the horizon forward only when the evidence is in.</p>
+          </div>
+        </article>
       <div class="roadmap">
         <div class="roadmap-item" data-reveal><span class="roadmap-phase">PHASE 0–1</span><div><h3>Discovery and design</h3><p>Feasibility model, tokenomics, privacy impact assessment and initial legal review.</p></div><span class="roadmap-state complete">Listed complete</span></div>
         <div class="roadmap-item" data-reveal style="transition-delay:0.05s"><span class="roadmap-phase">PHASE 2</span><div><h3>Prototype</h3><p>Prototype the proposed rollup and identity-verification components; test liveness and recovery flows.</p></div><span class="roadmap-state">Planned</span></div>
@@ -1148,9 +1670,19 @@
       <div class="section-heading" data-reveal>
         <div>
           <div class="eyebrow">World-first protocol telemetry · 10 Dec 2026</div>
-          <h2>One person, one monthly claim — verified.</h2>
+          <h2>The first ledger to prove one person, one monthly claim.</h2>
         </div>
-        <p>Biom is pioneering a human-anchored ledger where issuance is bound to a verified person, device recovery survives database restarts, and every balance is deterministically replayed from financial receipts.</p>
+        <p>Never before built in a local-first architecture: Biom binds issuance to a verified human, survives database restarts during lost-phone recovery, and replays every balance deterministically from financial receipts.</p>
+      </div>
+
+      <div class="scifi-visual-banner" data-reveal>
+        <img id="scifi-core-img" src="scifi-core.jpg" alt="Biom holographic biometric core and orbital ledger rings" loading="lazy">
+        <div class="scifi-visual-overlay"></div>
+        <div class="scifi-visual-tag">BIOM CORE // HUMAN-ANCHORED PROTOCOL</div>
+      </div>
+
+      <div class="fx-ticker fx-in" data-reveal aria-hidden="true">
+        <div class="fx-ticker-track" id="fxTrack"></div>
       </div>
 
       <div class="hud-bar" data-reveal>
@@ -1306,7 +1838,7 @@
       <div class="section-heading" data-reveal>
         <div>
           <div class="eyebrow">Founder brief · Monetary &amp; field architecture</div>
-          <h2>From test BMI to the world’s first human-anchored coin.</h2>
+          <h2><span class="fx-glitch" data-text="From test BMI to the world’s first human-anchored coin.">From test BMI to the world’s first human-anchored coin.</span></h2>
         </div>
         <p>A mathematical 60-year supply ceiling, a benchmark against Bitcoin, World, GoodDollar, and Robinhood, and a 90-day path to the first paid software pilot in Abu Dhabi.</p>
       </div>
@@ -1321,7 +1853,7 @@
               <circle cx="490" cy="46" r="24" stroke="rgba(158,231,255,0.28)" stroke-width="1" stroke-dasharray="4 4" class="scifi-spin"/>
               <circle cx="490" cy="46" r="15" stroke="rgba(158,231,255,0.5)" stroke-width="1" stroke-dasharray="8 4" class="scifi-spin-rev"/>
               <circle cx="490" cy="46" r="3.5" fill="#9ee7ff"/>
-              <path d="M24 92 Q 160 32, 300 28 T 536 24" stroke="#9ee7ff" stroke-width="2" fill="none"/>
+              <path d="M24 92 Q 160 32, 300 28 T 536 24" stroke="#9ee7ff" stroke-width="2" fill="none" class="scifi-draw-path"/>
               <text x="24" y="15" fill="#9ee7ff" font-size="9.5" font-family="ui-monospace, monospace">15.75B HUMAN-CLAIM POOL (21.875M / MO · 262.5M / YR)</text>
               <text x="24" y="109" fill="#9a9a9a" font-size="9.5" font-family="ui-monospace, monospace">YEAR 0</text>
               <text x="270" y="109" fill="#9a9a9a" font-size="9.5" font-family="ui-monospace, monospace">YEAR 30</text>
@@ -1417,7 +1949,12 @@
 
   <section class="content-section alt" id="faq">
     <div class="container faq-layout">
-      <div data-reveal><div class="eyebrow">Questions</div><h2>Clear answers, no fine-print surprises.</h2><p>Biom is a research programme. The distinction between the current demonstration and the proposed protocol matters.</p></div>
+      <div data-reveal><div class="eyebrow">Questions</div><h2>Clear answers, no fine-print surprises.</h2><p>Biom is a research programme. The distinction between the current demonstration and the proposed protocol matters.</p>
+        <div class="scifi-inline-card" style="margin-top: 22px;">
+          <div class="hud-panel-title" style="margin-bottom: 6px;"><span><span class="hud-dot" style="display:inline-block;margin-right:8px;"></span>INTEGRITY CHECK</span><span>PASS</span></div>
+          <p style="margin:0;font-size:13px;color:var(--muted);">Local ledger verified · 33/33 automated tests · 0 real BMI issued.</p>
+        </div>
+      </div>
       <div data-reveal>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false"><span>Is Biom live?</span><span aria-hidden="true">＋</span></button>
@@ -1447,11 +1984,12 @@
     </div>
   </section>
 
+
   <section class="closing" id="join">
     <div class="container closing-inner" data-reveal>
       <div>
         <div class="eyebrow">Follow the research</div>
-        <h2>Help shape a more human approach to digital money.</h2>
+        <h2><span class="fx-glitch" data-text="Help shape a more human approach to digital money.">Help shape a more human approach to digital money.</span></h2>
         <p>Get updates as the research develops and learn when the programme is ready to involve a wider group of participants.</p>
       </div>
       <a class="pill" href="javascript:void(0)">Contact the research team</a>
@@ -1670,6 +2208,7 @@
 
     document.querySelectorAll('[data-count]').forEach((el) => countObserver.observe(el));
   </script>
+  <div id="scifi-ambient" aria-hidden="true"></div>
   <div id="scifi-progress" aria-hidden="true"></div>
   <div id="scifi-orb" aria-hidden="true">
     <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1699,11 +2238,342 @@
           const rot = (window.scrollY * 0.08).toFixed(2);
           const shift = (window.scrollY * -0.04).toFixed(2);
           orb.style.transform = `translate3d(0, ${shift}px, 0) rotate(${rot}deg)`;
+          const coreImg = document.getElementById('scifi-core-img');
+          if (coreImg) {
+            const rect = coreImg.getBoundingClientRect();
+            const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+            const scale = (1 + progress * 0.08).toFixed(4);
+            coreImg.style.transform = `scale(${scale})`;
+          }
           ticking = false;
         });
       };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+
+      const sections = document.querySelectorAll('section.content-section');
+      if ('IntersectionObserver' in window && sections.length) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-active');
+            }
+          });
+        }, { threshold: 0.15 });
+        sections.forEach((s) => io.observe(s));
+      }
+
+      document.querySelectorAll('.hud-panel, .scifi-inline-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }, { passive: true });
+      });
+    })();
+  </script>
+  <script>
+    /* FUTURESCAPE — canvas core, generated SVG art, console, ticker */
+    (() => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const CYAN = '158,231,255';
+
+      /* ---------- Holographic core (reusable) ---------- */
+      function mountCore(canvas, hudRot) {
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const host = canvas.parentElement;
+        let w = 0, h = 0, dpr = 1, raf = 0, visible = true;
+        let angle = 0, tx = 0, ty = 0, px = 0, py = 0, frame = 0;
+
+        // Fibonacci sphere points
+        const N = 380, pts = [];
+        for (let i = 0; i < N; i++) {
+          const y = 1 - (i / (N - 1)) * 2;
+          const r = Math.sqrt(1 - y * y);
+          const th = Math.PI * (3 - Math.sqrt(5)) * i;
+          pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+        }
+        // Links to nearest neighbours (max 3 each)
+        const links = [];
+        for (let i = 0; i < N; i++) {
+          const near = [];
+          for (let j = i + 1; j < N; j++) {
+            const dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1], dz = pts[i][2] - pts[j][2];
+            const d = dx * dx + dy * dy + dz * dz;
+            if (d < 0.075) near.push([d, j]);
+          }
+          near.sort((a, b) => a[0] - b[0]).slice(0, 2).forEach(([, j]) => links.push([i, j]));
+        }
+        // Orbit rings: radius, tilt, spin speed, satellite offset
+        const rings = [
+          { r: 1.38, tilt: 1.15, spin: 0.35, off: 0.0, dash: [] },
+          { r: 1.62, tilt: -0.55, spin: -0.22, off: 2.1, dash: [6, 8] },
+          { r: 1.88, tilt: 0.25, spin: 0.14, off: 4.0, dash: [2, 10] }
+        ];
+
+        const resize = () => {
+          dpr = Math.min(2, window.devicePixelRatio || 1);
+          const r = host.getBoundingClientRect();
+          w = Math.max(1, r.width); h = Math.max(1, r.height);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (reduce) draw();
+        };
+
+        const rot = (p, ay, ax) => {
+          const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+          let x = p[0] * cy + p[2] * sy, z = -p[0] * sy + p[2] * cy, y = p[1];
+          const y2 = y * cx - z * sx, z2 = y * sx + z * cx;
+          return [x, y2, z2];
+        };
+
+        const draw = () => {
+          ctx.clearRect(0, 0, w, h);
+          const cx = w / 2, cy = h / 2;
+          const R = Math.min(w, h) * 0.24;
+          const f = 4.2;
+          px += (tx - px) * 0.06; py += (ty - py) * 0.06;
+          const ay = angle, ax = 0.35 + py * 0.5, azTilt = px * 0.5;
+          const proj = (v) => {
+            const s = f / (f + v[2]);
+            return [cx + v[0] * R * s, cy + v[1] * R * s, s];
+          };
+
+          // core glow
+          const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.5);
+          g.addColorStop(0, `rgba(${CYAN},0.22)`);
+          g.addColorStop(0.5, `rgba(${CYAN},0.06)`);
+          g.addColorStop(1, 'rgba(5,5,5,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          // scan plane height (-1..1)
+          const scan = Math.sin(angle * 1.6) * 0.95;
+
+          // transformed sphere points
+          const P = pts.map((p) => {
+            const a = rot(p, ay + azTilt, ax);
+            return { v: a, s: proj(a) };
+          });
+
+          // links
+          ctx.lineWidth = 0.6;
+          for (const [i, j] of links) {
+            const a = P[i], b = P[j];
+            const depth = (a.v[2] + b.v[2]) / 2;
+            const al = 0.05 + 0.2 * (1 - (depth + 1) / 2);
+            ctx.strokeStyle = `rgba(${CYAN},${al.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.s[0], a.s[1]);
+            ctx.lineTo(b.s[0], b.s[1]);
+            ctx.stroke();
+          }
+          // points (back first)
+          const order = P.map((_, i) => i).sort((a, b) => P[b].v[2] - P[a].v[2]);
+          for (const i of order) {
+            const q = P[i], d = (1 - (q.v[2] + 1) / 2);
+            const near = Math.abs(pts[i][1] - scan) < 0.07;
+            const al = near ? 1 : 0.2 + 0.6 * d;
+            ctx.fillStyle = near ? '#ffffff' : `rgba(${CYAN},${al.toFixed(3)})`;
+            const sz = (near ? 2.4 : 1.1 + d * 1.0) * q.s[2];
+            ctx.beginPath();
+            ctx.arc(q.s[0], q.s[1], sz, 0, 6.2832);
+            ctx.fill();
+          }
+
+          // orbit rings + satellites
+          rings.forEach((rg, k) => {
+            const seg = 140, a0 = angle * rg.spin * 3;
+            ctx.setLineDash(rg.dash);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = `rgba(${CYAN},${(0.34 - k * 0.07).toFixed(2)})`;
+            ctx.beginPath();
+            for (let s = 0; s <= seg; s++) {
+              const t = (s / seg) * 6.2832;
+              const p0 = [Math.cos(t) * rg.r, 0, Math.sin(t) * rg.r];
+              // tilt ring around X, spin around Y
+              const ct = Math.cos(rg.tilt), st = Math.sin(rg.tilt);
+              const p1 = [p0[0], p0[1] * ct - p0[2] * st, p0[1] * st + p0[2] * ct];
+              const q = proj(rot(p1, a0 + ay * 0.15 + azTilt, ax));
+              s ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]);
+            }
+            ctx.stroke();
+            ctx.setLineDash([]);
+            // satellite
+            const t = angle * (1.4 + k * 0.5) + rg.off;
+            const p0 = [Math.cos(t) * rg.r, 0, Math.sin(t) * rg.r];
+            const ct = Math.cos(rg.tilt), st = Math.sin(rg.tilt);
+            const p1 = [p0[0], p0[1] * ct - p0[2] * st, p0[1] * st + p0[2] * ct];
+            const v = rot(p1, a0 + ay * 0.15 + azTilt, ax);
+            const q = proj(v);
+            const sg = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], 14 * q[2]);
+            sg.addColorStop(0, 'rgba(255,255,255,0.95)');
+            sg.addColorStop(0.3, `rgba(${CYAN},0.5)`);
+            sg.addColorStop(1, `rgba(${CYAN},0)`);
+            ctx.fillStyle = sg;
+            ctx.beginPath(); ctx.arc(q[0], q[1], 14 * q[2], 0, 6.2832); ctx.fill();
+          });
+
+          if (hudRot && (frame++ % 6 === 0)) {
+            hudRot.textContent = ((angle * 57.2958) % 360).toFixed(1).padStart(5, '0');
+          }
+        };
+
+        const loop = () => {
+          if (!visible) { raf = 0; return; }
+          angle += 0.0042;
+          draw();
+          raf = requestAnimationFrame(loop);
+        };
+        const start = () => { if (!raf && !reduce) raf = requestAnimationFrame(loop); };
+
+        host.addEventListener('pointermove', (e) => {
+          const r = host.getBoundingClientRect();
+          tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        }, { passive: true });
+        host.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+
+        if ('ResizeObserver' in window) new ResizeObserver(resize).observe(host);
+        window.addEventListener('resize', resize);
+        resize();
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((es) => {
+            visible = es[0].isIntersecting;
+            if (visible) start();
+          }, { threshold: 0.01 }).observe(host);
+        }
+        start();
+      }
+
+      const coreCanvas = document.getElementById('fxCore');
+      if (coreCanvas) mountCore(coreCanvas, document.getElementById('fxRot'));
+
+      // If the evidence-banner photo is missing, swap in a live render instead
+      const banner = document.getElementById('scifi-core-img');
+      if (banner && banner.tagName === 'IMG') {
+        const swap = () => {
+          const c = document.createElement('canvas');
+          c.id = 'scifi-core-img';
+          c.style.cssText = 'width:100%;height:100%;display:block;position:absolute;inset:0';
+          banner.replaceWith(c);
+          mountCore(c, null);
+        };
+        if (banner.complete && banner.naturalWidth === 0) swap();
+        else banner.addEventListener('error', swap, { once: true });
+      }
+
+      /* ---------- SVG art: iris ---------- */
+      const iris = document.getElementById('fxIris');
+      if (iris) {
+        let ticks = '', fibres = '';
+        for (let i = 0; i < 72; i++) {
+          const a = (i / 72) * Math.PI * 2, long = i % 6 === 0;
+          const r1 = 118, r2 = long ? 132 : 125;
+          ticks += `<line x1="${(200 + Math.cos(a) * r1).toFixed(1)}" y1="${(150 + Math.sin(a) * r1).toFixed(1)}" x2="${(200 + Math.cos(a) * r2).toFixed(1)}" y2="${(150 + Math.sin(a) * r2).toFixed(1)}" stroke="rgba(${CYAN},${long ? 0.7 : 0.3})" stroke-width="1"/>`;
+        }
+        for (let i = 0; i < 120; i++) {
+          const a = (i / 120) * Math.PI * 2, o = 0.15 + ((i * 37) % 10) / 22;
+          fibres += `<line x1="${(200 + Math.cos(a) * 26).toFixed(1)}" y1="${(150 + Math.sin(a) * 26).toFixed(1)}" x2="${(200 + Math.cos(a) * (60 + (i % 5) * 4)).toFixed(1)}" y2="${(150 + Math.sin(a) * (60 + (i % 5) * 4)).toFixed(1)}" stroke="rgba(${CYAN},${o.toFixed(2)})" stroke-width="0.8"/>`;
+        }
+        iris.innerHTML = `
+          <defs>
+            <clipPath id="fxIrisClip"><circle cx="200" cy="150" r="104"/></clipPath>
+            <radialGradient id="fxIrisG" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#050505"/><stop offset="30%" stop-color="rgba(${CYAN},0.05)"/>
+              <stop offset="100%" stop-color="rgba(${CYAN},0.22)"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="150" r="104" fill="url(#fxIrisG)"/>
+          <g clip-path="url(#fxIrisClip)">${fibres}</g>
+          <g class="fx-rot slow">${ticks}</g>
+          <circle class="fx-rot" cx="200" cy="150" r="96" fill="none" stroke="rgba(${CYAN},0.5)" stroke-dasharray="3 7"/>
+          <circle class="fx-rot rev" cx="200" cy="150" r="72" fill="none" stroke="rgba(255,255,255,0.35)" stroke-dasharray="14 6"/>
+          <circle cx="200" cy="150" r="22" fill="#050505" stroke="rgba(${CYAN},0.9)" stroke-width="1.2"/>
+          <circle cx="193" cy="143" r="4" fill="rgba(255,255,255,0.85)"/>
+          <g clip-path="url(#fxIrisClip)">
+            <g class="fx-scanline"><rect x="90" y="149" width="220" height="2" fill="#9ee7ff"/>
+            <rect x="90" y="120" width="220" height="30" fill="rgba(${CYAN},0.10)"/></g>
+          </g>
+          <path d="M30 40 V24 H46 M370 40 V24 H354 M30 260 V276 H46 M370 260 V276 H354" stroke="rgba(${CYAN},0.8)" fill="none"/>
+          <text x="34" y="292" fill="rgba(${CYAN},0.8)" font-size="9" letter-spacing="2" font-family="ui-monospace,monospace">ID-ANCHOR · MATCH</text>`;
+      }
+
+      /* ---------- SVG art: ledger constellation ---------- */
+      const net = document.getElementById('fxNet');
+      if (net) {
+        let seed = 7;
+        const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+        const nodes = [];
+        for (let i = 0; i < 30; i++) nodes.push([30 + rnd() * 340, 30 + rnd() * 240]);
+        const edges = [];
+        for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+          const d = Math.hypot(nodes[i][0] - nodes[j][0], nodes[i][1] - nodes[j][1]);
+          if (d < 82) edges.push([i, j]);
+        }
+        const lineSvg = edges.map(([a, b]) => `<line x1="${nodes[a][0].toFixed(1)}" y1="${nodes[a][1].toFixed(1)}" x2="${nodes[b][0].toFixed(1)}" y2="${nodes[b][1].toFixed(1)}" stroke="rgba(${CYAN},0.22)" stroke-width="0.8"/>`).join('');
+        const nodeSvg = nodes.map((n, i) => `<circle class="${i % 4 === 0 ? 'fx-pulse' : ''}" style="animation-delay:${(-(i % 7) * 0.45).toFixed(2)}s" cx="${n[0].toFixed(1)}" cy="${n[1].toFixed(1)}" r="${i % 5 === 0 ? 3.2 : 2}" fill="${i % 5 === 0 ? '#ffffff' : '#9ee7ff'}"/>`).join('');
+        let pulses = '';
+        if (!reduce) {
+          edges.filter((_, i) => i % 5 === 0).slice(0, 7).forEach(([a, b], i) => {
+            pulses += `<circle r="2.4" fill="#ffffff"><animateMotion dur="${(2.2 + (i % 3) * 0.7).toFixed(1)}s" begin="${(i * 0.4).toFixed(1)}s" repeatCount="indefinite" path="M${nodes[a][0].toFixed(1)} ${nodes[a][1].toFixed(1)} L${nodes[b][0].toFixed(1)} ${nodes[b][1].toFixed(1)}"/></circle>`;
+          });
+        }
+        net.innerHTML = `${lineSvg}<circle class="fx-rot slow" cx="200" cy="150" r="128" fill="none" stroke="rgba(${CYAN},0.18)" stroke-dasharray="2 8"/>${nodeSvg}${pulses}
+          <text x="14" y="288" fill="rgba(${CYAN},0.8)" font-size="9" letter-spacing="2" font-family="ui-monospace,monospace">RECEIPT REPLAY · DETERMINISTIC</text>`;
+      }
+
+      /* ---------- Ticker ---------- */
+      const track = document.getElementById('fxTrack');
+      if (track) {
+        const items = ['Local-first ledger', 'One person · one monthly claim', 'Deterministic receipt replay', 'Zero-trust recovery', 'Research pilot · fictional units only', 'Evidence-gated releases'];
+        const html = items.map((t) => `<span>${t}</span>`).join('');
+        track.innerHTML = html + html;
+      }
+
+      /* ---------- Console typing ---------- */
+      const term = document.getElementById('fxTerm');
+      if (term) {
+        const lines = [
+          ['> init human_anchor.core', ''],
+          ['> verify uniqueness ........', 'ok'],
+          ['> bind claim to ledger .....', 'ok'],
+          ['> replay receipts ..........', 'deterministic'],
+          ['> recovery handoff .........', 'armed'],
+          ['> mode: research pilot // fictional units', 'dim']
+        ];
+        const render = (done, partial) => {
+          let out = '';
+          done.forEach(([t, s]) => {
+            out += s === 'dim' ? `<span class="dim">${t}</span>\n` : `${t}${s ? ` <span class="ok">${s}</span>` : ''}\n`;
+          });
+          term.innerHTML = out + (partial || '') + '<span class="fx-caret"></span>';
+        };
+        if (reduce) { render(lines, ''); }
+        else {
+          let li = 0, ci = 0, timer = 0;
+          const tick = () => {
+            if (li >= lines.length) { timer = setTimeout(() => { li = 0; ci = 0; tick(); }, 3600); return; }
+            const [text, status] = lines[li];
+            ci++;
+            if (ci <= text.length) {
+              render(lines.slice(0, li), text.slice(0, ci));
+              timer = setTimeout(tick, 22);
+            } else {
+              li++; ci = 0;
+              render(lines.slice(0, li), '');
+              timer = setTimeout(tick, status ? 320 : 180);
+            }
+          };
+          const io = new IntersectionObserver((es) => {
+            if (es[0].isIntersecting) { if (!timer) tick(); }
+            else { clearTimeout(timer); timer = 0; li = 0; ci = 0; }
+          }, { threshold: 0.2 });
+          io.observe(term);
+        }
+      }
     })();
   </script>
 </body>

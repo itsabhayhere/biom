@@ -1,0 +1,276 @@
+
+    /* ============================================================
+       FUTURESCAPE — sci-fi visual section (fx-*)
+       ============================================================ */
+    .fx-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .fx-stage {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Framed visual with HUD corner brackets */
+    .fx-frame {
+      position: relative;
+      border: 1px solid rgba(158, 231, 255, 0.22);
+      background: #050505;
+      overflow: hidden;
+    }
+    .fx-frame::before, .fx-frame::after {
+      content: '';
+      position: absolute;
+      width: 18px; height: 18px;
+      border: 1px solid #9ee7ff;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .fx-frame::before { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
+    .fx-frame::after { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+
+    .fx-core {
+      aspect-ratio: 1 / 1;
+      min-height: 360px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(158, 231, 255, 0.10), rgba(5, 5, 5, 0) 62%),
+        #050505;
+    }
+    .fx-core canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      display: block;
+    }
+    .fx-hud {
+      position: absolute;
+      z-index: 2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9ee7ff;
+      pointer-events: none;
+    }
+    .fx-hud.tl { top: 20px; left: 30px; }
+    .fx-hud.tr { top: 20px; right: 30px; text-align: right; color: var(--muted); }
+    .fx-hud.bl { bottom: 20px; left: 30px; display: flex; align-items: center; gap: 8px; color: var(--nav); }
+    .fx-hud.br { bottom: 20px; right: 30px; color: var(--muted); }
+    .fx-live {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #9ee7ff;
+      box-shadow: 0 0 10px #9ee7ff;
+      animation: fxBlink 1.6s ease-in-out infinite;
+    }
+    @keyframes fxBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    /* Side column */
+    .fx-side { display: grid; grid-template-rows: auto 1fr; gap: 24px; }
+    .fx-term {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.85;
+      color: var(--nav);
+      min-height: 190px;
+      white-space: pre-wrap;
+    }
+    .fx-term .ok { color: #9ee7ff; }
+    .fx-term .dim { color: var(--muted); }
+    .fx-caret {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: #9ee7ff;
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: fxBlink 0.9s steps(1) infinite;
+    }
+
+    .fx-meters { display: grid; gap: 16px; }
+    .fx-meter-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .fx-meter-row b { color: #9ee7ff; font-weight: 500; }
+    .fx-meter {
+      grid-column: 1 / -1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      position: relative;
+      overflow: hidden;
+    }
+    .fx-meter i {
+      position: absolute; inset: 0 auto 0 0;
+      width: 40%;
+      background: linear-gradient(90deg, rgba(158, 231, 255, 0.15), #9ee7ff);
+      box-shadow: 0 0 12px rgba(158, 231, 255, 0.5);
+      animation: fxMeter 5s ease-in-out infinite alternate;
+    }
+    .fx-meter:nth-of-type(2) i { animation-duration: 7s; animation-delay: -2s; }
+    .fx-meter-row:nth-child(2) .fx-meter i { animation-duration: 6.4s; animation-delay: -1.5s; }
+    .fx-meter-row:nth-child(3) .fx-meter i { animation-duration: 8.2s; animation-delay: -3.5s; }
+    @keyframes fxMeter { 0% { width: 28%; } 100% { width: 92%; } }
+
+    /* Ticker */
+    .fx-ticker {
+      margin: 24px 0 0;
+      border-top: 1px solid rgba(158, 231, 255, 0.18);
+      border-bottom: 1px solid rgba(158, 231, 255, 0.18);
+      overflow: hidden;
+      position: relative;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .fx-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: fxTicker 38s linear infinite;
+    }
+    .fx-ticker:hover .fx-ticker-track { animation-play-state: paused; }
+    .fx-ticker span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--nav);
+      padding: 14px 28px;
+      white-space: nowrap;
+    }
+    .fx-ticker span::before { content: '◆'; color: #9ee7ff; margin-right: 28px; font-size: 8px; vertical-align: 2px; }
+    @keyframes fxTicker { to { transform: translateX(-50%); } }
+
+    /* Image-style cards (generated art, no image files needed) */
+    .fx-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .fx-card {
+      border: 1px solid rgba(158, 231, 255, 0.2);
+      background: rgba(10, 10, 10, 0.75);
+      position: relative;
+      transition: transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .fx-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(158, 231, 255, 0.4);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 28px rgba(158, 231, 255, 0.08);
+    }
+    .fx-art {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, rgba(158, 231, 255, 0.08), #050505 72%);
+      border-bottom: 1px solid rgba(158, 231, 255, 0.16);
+    }
+    .fx-art svg { width: 100%; height: 100%; display: block; transition: transform 0.8s var(--ease); }
+    .fx-card:hover .fx-art svg, .fx-card:hover .fx-art .fx-grid3d { transform: scale(1.05); }
+    .fx-art::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(158, 231, 255, 0.16) 50%, transparent 100%);
+      height: 40%;
+      transform: translateY(-120%);
+      pointer-events: none;
+      opacity: 0;
+    }
+    .fx-card:hover .fx-art::after { animation: fxSweep 1.3s ease-out; }
+    @keyframes fxSweep {
+      0% { transform: translateY(-120%); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(300%); opacity: 0; }
+    }
+    .fx-cap { padding: 18px 20px 22px; }
+    .fx-cap .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #9ee7ff; margin-bottom: 8px;
+    }
+    .fx-cap h3 { margin: 0 0 8px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
+    .fx-cap p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
+
+    /* SVG motion helpers */
+    .fx-rot { transform-box: fill-box; transform-origin: center; animation: fxSpin 30s linear infinite; }
+    .fx-rot.rev { animation-direction: reverse; animation-duration: 20s; }
+    .fx-rot.slow { animation-duration: 60s; }
+    @keyframes fxSpin { to { transform: rotate(360deg); } }
+    .fx-scanline { animation: fxScan 3.6s ease-in-out infinite alternate; }
+    @keyframes fxScan { from { transform: translateY(-86px); } to { transform: translateY(86px); } }
+    .fx-pulse { animation: fxNode 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes fxNode { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.5); } }
+
+    /* CSS-only 3D terrain card */
+    .fx-terrain { background: linear-gradient(180deg, #050505 0%, #07121a 62%, #050505 100%); }
+    .fx-sun {
+      position: absolute;
+      left: 50%; top: 14%;
+      width: 34%; aspect-ratio: 1;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ffffff 0%, #9ee7ff 55%, rgba(158, 231, 255, 0.2) 100%);
+      box-shadow: 0 0 60px rgba(158, 231, 255, 0.45);
+      -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 9%, transparent 9% 12%);
+      mask-image: repeating-linear-gradient(180deg, #000 0 9%, transparent 9% 12%);
+      animation: fxSun 6s ease-in-out infinite alternate;
+    }
+    @keyframes fxSun { from { filter: brightness(0.85); } to { filter: brightness(1.15); } }
+    .fx-mount {
+      position: absolute; left: 0; right: 0; top: 46%; height: 16%;
+      background: #050505;
+      clip-path: polygon(0 100%, 0 60%, 10% 30%, 18% 55%, 28% 10%, 38% 50%, 47% 25%, 56% 58%, 66% 5%, 76% 48%, 86% 28%, 94% 52%, 100% 38%, 100% 100%);
+      border-bottom: 1px solid rgba(158, 231, 255, 0.5);
+    }
+    .fx-plane {
+      position: absolute; left: -50%; right: -50%; top: 62%; bottom: -30%;
+      perspective: 260px;
+      overflow: hidden;
+    }
+    .fx-grid3d {
+      position: absolute; inset: 0;
+      transform: rotateX(62deg);
+      transform-origin: 50% 0;
+      background-image:
+        linear-gradient(rgba(158, 231, 255, 0.55) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(158, 231, 255, 0.55) 1px, transparent 1px);
+      background-size: 44px 44px;
+      animation: fxGrid 2.4s linear infinite;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+    }
+    @keyframes fxGrid { to { background-position: 0 44px, 0 0; } }
+
+    /* Glitch label */
+    .fx-glitch { position: relative; display: inline-block; }
+    .fx-glitch::before, .fx-glitch::after {
+      content: attr(data-text);
+      position: absolute; left: 0; top: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .fx-glitch::before { color: #9ee7ff; animation: fxGlitchA 6s steps(1) infinite; }
+    .fx-glitch::after { color: #ffffff; animation: fxGlitchB 6s steps(1) infinite; }
+    @keyframes fxGlitchA {
+      0%, 92%, 100% { opacity: 0; transform: none; }
+      93% { opacity: 0.8; transform: translate(-2px, 1px); clip-path: inset(10% 0 55% 0); }
+      95% { opacity: 0.8; transform: translate(2px, -1px); clip-path: inset(60% 0 8% 0); }
+      97% { opacity: 0; }
+    }
+    @keyframes fxGlitchB {
+      0%, 93%, 100% { opacity: 0; transform: none; }
+      94% { opacity: 0.6; transform: translate(2px, 0); clip-path: inset(40% 0 30% 0); }
+      96% { opacity: 0; }
+    }
+
+    @media (max-width: 900px) {
+      .fx-stage, .fx-gallery { grid-template-columns: 1fr; }
+      .fx-core { min-height: 300px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fx-live, .fx-caret, .fx-meter i, .fx-ticker-track, .fx-rot, .fx-scanline, .fx-pulse,
+      .fx-sun, .fx-grid3d, .fx-glitch::before, .fx-glitch::after { animation: none !important; }
+    }
